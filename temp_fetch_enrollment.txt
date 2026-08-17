@@ -1,0 +1,17 @@
+export async function fetchEnrollment(enrollmentId: string): Promise<EnrollmentRecord | null> {
+  try {
+    const result = await executeQuery<EnrollmentRecord>(
+      supabaseAdmin
+        .from('enrollments')
+        .select('id, trainee_id, program_id, status, created_at, updated_at')
+        .eq('id', enrollmentId)
+        .limit(1)
+        .single()
+    );
+
+    return result || null;
+  } catch (error) {
+    console.error('[WebSocket Auth] Error fetching enrollment:', error);
+    return null;
+  }
+}
